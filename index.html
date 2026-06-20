@@ -453,6 +453,120 @@
             color: var(--accent-color);
         }
 
+        /* Games Tab */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .game-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .game-card:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .game-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .game-video {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: var(--hover-bg);
+            aspect-ratio: 16/9;
+        }
+
+        .game-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .game-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .game-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .game-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Upcoming Ventures Section */
+        .upcoming-section {
+            margin-top: 4rem;
+        }
+
+        .upcoming-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .upcoming-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.8rem;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.6rem;
+            background-color: var(--hover-bg);
+            color: var(--text-secondary);
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+        }
+
         /* DSA Tab */
         .dsa-overview {
             display: grid;
@@ -730,6 +844,7 @@
                         <li class="nav-link active" data-tab="tech-stack">Tech Stack</li>
                         <li class="nav-link" data-tab="about">About</li>
                         <li class="nav-link" data-tab="projects">Projects</li>
+                        <li class="nav-link" data-tab="games">Games</li>
                         <li class="nav-link" data-tab="dsa">DSA</li>
                         <li class="nav-link" data-tab="contact">Contact</li>
                     </ul>
@@ -822,13 +937,13 @@
                 <h2 class="section-title">About Me</h2>
                 <div class="about-text" style="font-size: 1.1rem; max-width: 700px;">
                     <p style="margin-bottom: 1.5rem;">
-                        Hi, I'm <strong class="serif">Muhammad Aalim Baba</strong> — a Machine Learning student passionate about turning data into intelligence. 
+                        Hi, I'm <strong class="serif">Muhammad Aalim Baba</strong> — a Computer Science and Engineering student with a deep passion for systems programming, data structures, algorithms, and gameplay engineering.
                     </p>
                     <p style="margin-bottom: 1.5rem;">
-                        I work on deep learning models (PyTorch), full-stack apps (React + Django/FastAPI), and everything in between. Currently exploring contrastive learning, efficient training, and deploying ML systems. 
+                        I specialize in translating theoretical concepts into highly optimized interactive experiences. From building custom algorithm visualizers to developing fast-paced game mechanics, I thrive on solving complex logic problems and creating scalable, high-performance systems. My work spans full-stack development, deep learning models, and immersive gameplay loops.
                     </p>
                     <p style="margin-bottom: 2rem;">
-                        Based in Kashmir, open to internships, research collaborations, and interesting problems. Let's build something meaningful.
+                        Driven by a problem-solving mindset and a commitment to engineering excellence, I aim to build the next generation of interactive systems at top-tier gaming companies. Based in Kashmir, open to opportunities and collaborations that push the boundaries of what's possible.
                     </p>
                     
                     <div style="margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem;">
@@ -982,6 +1097,87 @@
                             </a>
                         </div>
                     </article>
+                </div>
+            </div>
+
+            <!-- Games Tab -->
+            <div id="games" class="tab-content">
+                <h2 class="section-title">Games</h2>
+                
+                <div class="games-grid">
+                    <!-- Pixel Flap Rush -->
+                    <article class="game-card">
+                        <div class="game-header">
+                            <h3 class="game-title">Pixel Flap Rush</h3>
+                        </div>
+                        <p class="game-description">
+                            A fast-paced pixelated flapping and dodging game. Navigate through challenging obstacles with precise timing and quick reflexes in this retro-inspired arcade experience.
+                        </p>
+                        <div class="game-video">
+                            <video autoplay loop muted playsinline>
+                                <source src="pixel_flap_rush_gameplay.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="game-links">
+                            <a href="https://github.com/AalimBaba/Pixel-Flap-Rush" target="_blank" rel="noopener noreferrer" class="game-link" aria-label="GitHub Repository">
+                                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="stroke: none;"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.292 24 17.81 24 12.5 24 5.87 18.63.5 12 .5z"></path></svg>
+                                GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Recursion Echo -->
+                    <article class="game-card">
+                        <div class="game-header">
+                            <h3 class="game-title">Recursion Echo</h3>
+                        </div>
+                        <p class="game-description">
+                            A puzzle game built on recursion principles. Solve intricate mechanics by understanding and applying recursive patterns in this mind-bending challenge.
+                        </p>
+                        <div class="game-video">
+                            <video autoplay loop muted playsinline>
+                                <source src="recursion_echo_gameplay.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="game-links">
+                            <a href="https://github.com/AalimBaba/recursion-echo" target="_blank" rel="noopener noreferrer" class="game-link" aria-label="GitHub Repository">
+                                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="stroke: none;"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.292 24 17.81 24 12.5 24 5.87 18.63.5 12 .5z"></path></svg>
+                                GitHub
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Upcoming Ventures Section -->
+                <div class="upcoming-section">
+                    <h3 class="upcoming-title">
+                        Upcoming Ventures
+                        <span class="upcoming-badge">In Development</span>
+                    </h3>
+                    
+                    <div class="games-grid">
+                        <!-- Zero Patient -->
+                        <article class="game-card">
+                            <div class="status-badge">In Development / Built with Unity</div>
+                            <div class="game-header">
+                                <h3 class="game-title">Zero Patient</h3>
+                            </div>
+                            <p class="game-description">
+                                An upcoming Unity-based game project featuring immersive gameplay mechanics and stunning visuals. Currently in active development with regular updates.
+                            </p>
+                            <div class="game-video">
+                                <video autoplay loop muted playsinline>
+                                    <source src="zero_patient_sneak_peek.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="game-links">
+                                <a href="https://github.com/AalimBaba/Zero-Patient" target="_blank" rel="noopener noreferrer" class="game-link" aria-label="GitHub Repository">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="stroke: none;"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.292 24 17.81 24 12.5 24 5.87 18.63.5 12 .5z"></path></svg>
+                                    GitHub
+                                </a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
 
