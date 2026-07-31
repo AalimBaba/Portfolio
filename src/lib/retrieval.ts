@@ -44,7 +44,7 @@ export const portfolioChunks: EvidenceChunk[] = [
     content: `${cert.provider} ${cert.date} ${cert.status}`,
     evidence: [
       {
-        source: "resume",
+        source: "resume" as const,
         reference: "cv.pdf",
         note: "Certification listed on resume; direct credential URL unavailable",
       },

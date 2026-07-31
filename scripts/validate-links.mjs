@@ -20,7 +20,13 @@ const checkGithubRepo = async (url) => {
   const match = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/?$/);
   if (!match) return { ok: true };
   const [, owner, repo] = match;
-  const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+  const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+    headers: { "User-Agent": "portfolio-link-audit" },
+  });
+  if (response.status === 403) {
+    const page = await fetch(url, { method: "HEAD" });
+    return { ok: page.ok, reason: page.ok ? "" : `${response.status}` };
+  }
   return { ok: response.ok, reason: response.ok ? "" : `${response.status}` };
 };
 
